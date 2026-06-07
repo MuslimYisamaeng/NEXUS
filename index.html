@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - ร้านค้าออนไลน์ระดับพรีเมียม</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Custom styles for transitions */
+        .drawer-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        /* Hide scrollbars but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-indigo-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium flex justify-between items-center z-50 relative">
+        <div class="hidden md:block">📞 โทร: 02-123-4567</div>
+        <div class="mx-auto md:mx-0">🎉 โปรโมชันรับหน้าฝน: ลดสูงสุด 50% + ส่งฟรีเมื่อช้อปครบ 1,500 บาท! โค้ด: <span class="bg-rose-500 text-white px-2 py-0.5 rounded font-bold">NEXUS50</span></div>
+        <div class="hidden md:block">🌐 TH | EN</div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm z-40 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Brand Logo & Mobile Actions -->
+            <div class="w-full md:w-auto flex items-center justify-between">
+                <a href="#" onclick="navigateTo('home')" class="flex items-center gap-2">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-lg shadow-indigo-300">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-wider text-slate-900">NEXUS<span class="text-indigo-600">.</span></span>
+                </a>
+                
+                <!-- Mobile Menu & Action Buttons -->
+                <div class="flex items-center gap-3 md:hidden">
+                    <button onclick="toggleWishlistDrawer()" class="p-2 text-slate-600 hover:text-indigo-600 relative">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                        <span id="wishlist-badge-mobile" class="absolute -top-1 -right-1 bg-rose-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                    </button>
+                    <button onclick="toggleCartDrawer()" class="p-2 text-slate-600 hover:text-indigo-600 relative">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        <span id="cart-badge-mobile" class="absolute -top-1 -right-1 bg-indigo-600 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-slate-600 hover:text-indigo-600">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="w-full md:max-w-md relative">
+                <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="ค้นหาสินค้าที่ต้องการ..." class="w-full pl-10 pr-4 py-2 bg-slate-100 focus:bg-white border border-transparent focus:border-indigo-500 focus:outline-none rounded-full text-sm transition-all">
+                <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3 top-2.5"></i>
+                <button onclick="triggerSearch()" class="absolute right-2 top-1.5 bg-indigo-600 text-white text-xs px-4 py-1.5 rounded-full hover:bg-indigo-700 transition">ค้นหา</button>
+            </div>
+
+            <!-- Desktop Actions -->
+            <div class="hidden md:flex items-center gap-6">
+                <!-- Navigation Links -->
+                <nav class="flex items-center gap-6 font-medium text-sm text-slate-600 mr-2">
+                    <a href="#" onclick="navigateTo('home')" class="hover:text-indigo-600 transition">หน้าแรก</a>
+                    <a href="#" onclick="navigateTo('shop')" class="hover:text-indigo-600 transition">สินค้าทั้งหมด</a>
+                    <a href="#" onclick="showCategory('Apparel')" class="hover:text-indigo-600 transition">เสื้อผ้า</a>
+                    <a href="#" onclick="showCategory('Shoes')" class="hover:text-indigo-600 transition">รองเท้า</a>
+                    <a href="#" onclick="showCategory('Gadget')" class="hover:text-indigo-600 transition">อุปกรณ์ไอที</a>
+                </nav>
+
+                <button onclick="openAuthModal()" class="p-2 text-slate-600 hover:text-indigo-600 flex items-center gap-1 text-sm font-medium transition">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                    <span>เข้าสู่ระบบ</span>
+                </button>
+                
+                <button onclick="toggleWishlistDrawer()" class="p-2 text-slate-600 hover:text-indigo-600 relative transition">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span id="wishlist-badge-desktop" class="absolute top-0 right-0 bg-rose-500 text-white text-[10px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+                
+                <!-- Desktop Cart Trigger with Hover Mini-cart capability -->
+                <div class="relative group">
+                    <button onclick="toggleCartDrawer()" class="p-2 text-slate-600 hover:text-indigo-600 relative transition">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span id="cart-badge-desktop" class="absolute top-0 right-0 bg-indigo-600 text-white text-[10px] w-4.5 h-4.5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                    </button>
+                    <!-- Mini Cart Hover Menu -->
+                    <div class="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-100 py-4 px-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 pointer-events-none group-hover:pointer-events-auto">
+                        <h4 class="font-bold text-slate-900 border-b pb-2 mb-3 text-sm">สินค้าในตะกร้าด่วน</h4>
+                        <div id="mini-cart-list" class="space-y-3 max-h-60 overflow-y-auto no-scrollbar">
+                            <!-- Items will inject here -->
+                        </div>
+                        <div class="border-t pt-3 mt-3">
+                            <div class="flex justify-between font-bold text-sm text-slate-950 mb-3">
+                                <span>ยอดรวม:</span>
+                                <span id="mini-cart-total">฿0.00</span>
+                            </div>
+                            <button onclick="toggleCartDrawer()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs py-2 rounded-xl font-medium transition">ดูตะกร้าฉบับเต็ม</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Expandable Categories Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 flex flex-wrap gap-2 justify-center">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-xs font-medium transition">หน้าแรก</button>
+            <button onclick="navigateTo('shop'); toggleMobileMenu()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-xs font-medium transition">สินค้าทั้งหมด</button>
+            <button onclick="showCategory('Apparel'); toggleMobileMenu()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-xs font-medium transition">เสื้อผ้า</button>
+            <button onclick="showCategory('Shoes'); toggleMobileMenu()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-xs font-medium transition">รองเท้า</button>
+            <button onclick="showCategory('Gadget'); toggleMobileMenu()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 text-xs font-medium transition">อุปกรณ์ไอที</button>
+            <button onclick="openAuthModal(); toggleMobileMenu()" class="px-3 py-1.5 rounded-full border border-indigo-600 text-indigo-600 text-xs font-medium transition">เข้าสู่ระบบ</button>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE PAGES CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- 1. HOME PAGE -->
+        <section id="page-home" class="transition-opacity duration-300">
+            <!-- Hero Carousel / Slider -->
+            <div class="relative bg-slate-900 h-[300px] sm:h-[450px] md:h-[550px] overflow-hidden">
+                <!-- Slide 1 -->
+                <div id="hero-slide" class="absolute inset-0 bg-cover bg-center transition-all duration-700 scale-105" style="background-image: linear-gradient(to right, rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.3)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200');">
+                    <div class="container mx-auto h-full px-6 flex flex-col justify-center items-start text-white">
+                        <span class="bg-indigo-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 animate-bounce">ลดรับหน้าฝนสุดยิ่งใหญ่!</span>
+                        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold max-w-xl leading-tight mb-4 text-white">
+                            เปลี่ยนสไตล์ชีวิต <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-rose-400">ระดับพรีเมียม</span>
+                        </h1>
+                        <p class="text-slate-300 max-w-md text-sm sm:text-base mb-6">คอลเลกชันใหม่ล่าสุดลดกระหน่ำสูงสุด 50% สินค้าแท้แบรนด์ดัง ส่งตรงถึงบ้านคุณพร้อมการันตีแท้ 100%</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="navigateTo('shop')" class="bg-white text-slate-950 px-6 py-3 rounded-full font-bold text-sm hover:bg-indigo-600 hover:text-white transition-all transform hover:-translate-y-1 shadow-lg">ช้อปเลยตอนนี้</button>
+                            <button onclick="showCategory('Gadget')" class="bg-transparent border border-white hover:bg-white/10 text-white px-6 py-3 rounded-full font-bold text-sm transition-all">ดูสินค้าไอที</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Value Proposition -->
+            <div class="bg-white py-8 border-b border-slate-100">
+                <div class="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 transition">
+                        <div class="bg-indigo-100 text-indigo-600 p-3 rounded-xl">
+                            <i data-lucide="truck" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">จัดส่งฟรีทั่วประเทศ</h4>
+                            <p class="text-xs text-slate-500">เมื่อสั่งซื้อสินค้าครบ 1,500 บาท</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 transition">
+                        <div class="bg-indigo-100 text-indigo-600 p-3 rounded-xl">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">รับประกันของแท้ 100%</h4>
+                            <p class="text-xs text-slate-500">การันตีคุณภาพ คืนเงินหากพบของปลอม</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 transition">
+                        <div class="bg-indigo-100 text-indigo-600 p-3 rounded-xl">
+                            <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">คืนสินค้าได้ใน 7 วัน</h4>
+                            <p class="text-xs text-slate-500">หากใส่ไม่ได้ หรือไม่พอใจในคุณภาพ</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-2xl hover:bg-slate-50 transition">
+                        <div class="bg-indigo-100 text-indigo-600 p-3 rounded-xl">
+                            <i data-lucide="headphones" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">ช่วยเหลือตลอด 24 ชม.</h4>
+                            <p class="text-xs text-slate-500">ทีมงานพร้อมตอบข้อสงสัยเสมอ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Showcase -->
+            <div class="container mx-auto px-4 py-12">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <span class="text-indigo-600 text-xs font-bold uppercase tracking-wider block mb-1">แยกประเภทอย่างเป็นสัดส่วน</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">เลือกช้อปตามหมวดหมู่</h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div onclick="showCategory('Apparel')" class="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-md">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=600');"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-xl font-bold mb-1">เสื้อผ้าแฟชั่น</h3>
+                            <span class="text-xs text-slate-300">สินค้าคอลเลกชันใหม่ล่าสุด</span>
+                        </div>
+                    </div>
+                    <div onclick="showCategory('Shoes')" class="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-md">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&q=80&w=600');"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-xl font-bold mb-1">รองเท้าแฟชั่น & สปอร์ต</h3>
+                            <span class="text-xs text-slate-300">สัมผัสความกระชับนุ่มสบายเท้า</span>
+                        </div>
+                    </div>
+                    <div onclick="showCategory('Gadget')" class="group relative h-64 rounded-3xl overflow-hidden cursor-pointer shadow-md">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=600');"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h3 class="text-xl font-bold mb-1">อุปกรณ์ไอที & สมาร์ทไลฟ์</h3>
+                            <span class="text-xs text-slate-300">ตอบโจทย์คนยุคไอทีล้ำหน้า</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Sellers / Featured Products -->
+            <div class="bg-indigo-50/50 py-12">
+                <div class="container mx-auto px-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
+                        <div>
+                            <span class="text-indigo-600 text-xs font-bold uppercase tracking-wider block mb-1">สินค้ายอดนิยม</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">สินค้าขายดี / แนะนำประจำสัปดาห์</h2>
+                        </div>
+                        <button onclick="navigateTo('shop')" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold flex items-center gap-1 group">
+                            <span>ดูสินค้าทั้งหมด</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
+                    <div id="best-sellers-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                        <!-- Dynamic Content Inject -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews (Testimonials) -->
+            <div class="container mx-auto px-4 py-16">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <span class="text-indigo-600 text-xs font-bold uppercase tracking-wider block mb-1">ความพึงพอใจของลูกค้า</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">เสียงยืนยันจากผู้ใช้บริการจริง</h2>
+                    <p class="text-slate-500 text-sm mt-2">สินค้าและบริการของเราสร้างความสุขและสไตล์ชีวิตที่ดีขึ้นให้แก่ลูกค้ามากมาย</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Review 1 -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative">
+                        <div class="flex text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">"สั่งเสื้อ Oversized ไป สองวันของถึงหน้าบ้านแล้วครับ เนื้อผ้าดีหนานุ่มใส่สบายสมราคา ดีไซน์เท่ประทับใจมาก แนะนำเลยครับ"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">ก</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">คุณเกียรติศักดิ์ พ.</h4>
+                                <span class="text-xs text-slate-400">ลูกค้าที่ลงทะเบียนแล้ว</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative">
+                        <div class="flex text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">"หูฟังลดเสียงรบกวนดีมากจริงๆ ค่ะ ตัวจริงเบาและหรูหรามาก เชื่อมต่อบลูทูธเสถียรไม่มีอาการหลุดเลย ประทับใจมากค่ะ"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold">น</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">คุณณิชชา ว.</h4>
+                                <span class="text-xs text-slate-400">ลูกค้าที่ลงทะเบียนแล้ว</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm relative">
+                        <div class="flex text-amber-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber-400"></i>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4 leading-relaxed">"สั่งรองเท้าผิดไซส์ ทักแอดมินเปลี่ยนได้รวดเร็ว แอดมินบริการดีมาก ตอบไว และสุภาพมาก การจัดส่งกลับก็ดำเนินการไว"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold">ส</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">คุณสมพงษ์ ศ.</h4>
+                                <span class="text-xs text-slate-400">ลูกค้าพรีเมียม</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PRODUCT LISTING / CATEGORY PAGE -->
+        <section id="page-shop" class="hidden container mx-auto px-4 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <aside class="w-full lg:w-1/4 bg-white p-6 rounded-3xl border border-slate-100 shadow-sm h-fit">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-extrabold text-lg text-slate-900">ตัวกรองสินค้า</h3>
+                        <button onclick="resetFilters()" class="text-xs text-indigo-600 hover:underline">ล้างตัวกรอง</button>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="mb-6 pb-6 border-b border-slate-100">
+                        <h4 class="font-bold text-sm text-slate-800 mb-3">หมวดหมู่</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-600">
+                                <input type="radio" name="category-filter" value="All" checked onchange="filterProducts()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>ทั้งหมด</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-600">
+                                <input type="radio" name="category-filter" value="Apparel" onchange="filterProducts()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>เสื้อผ้าแฟชั่น</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-600">
+                                <input type="radio" name="category-filter" value="Shoes" onchange="filterProducts()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>รองเท้าแฟชั่น & สปอร์ต</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-600">
+                                <input type="radio" name="category-filter" value="Gadget" onchange="filterProducts()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>อุปกรณ์ไอที & สมาร์ทไลฟ์</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="mb-6 pb-6 border-b border-slate-100">
+                        <h4 class="font-bold text-sm text-slate-800 mb-3 flex justify-between">
+                            <span>ราคาสูงสุด</span>
+                            <span id="price-slider-label" class="text-indigo-600">฿5,000</span>
+                        </h4>
+                        <input type="range" id="price-range" min="100" max="10000" step="100" value="10000" oninput="updatePriceFilter(this.value)" onchange="filterProducts()" class="w-full accent-indigo-600">
+                        <div class="flex justify-between text-xs text-slate-400 mt-2">
+                            <span>฿100</span>
+                            <span>฿10,000</span>
+                        </div>
+                    </div>
+
+                    <!-- Rating Filter -->
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800 mb-3">เรตติ้งขึ้นไป</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-600">
+                                <input type="radio" name="rating-filter" value="0" checked onchange="filterProducts()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span>ทั้งหมด</span>
+                            </label>
+                            <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-600">
+                                <input type="radio" name="rating-filter" value="4" onchange="filterProducts()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span class="flex items-center text-amber-400"><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><span class="text-slate-600 ml-1">4.0+ ดาว</span></span>
+                            </label>
+                            <label class="flex items-center gap-2 text-sm cursor-pointer text-slate-600">
+                                <input type="radio" name="rating-filter" value="4.5" onchange="filterProducts()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                <span class="flex items-center text-amber-400"><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><i data-lucide="star" class="w-4 h-4 fill-amber-400"></i><span class="text-slate-600 ml-1">4.5+ ดาว</span></span>
+                            </label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Products Grid Area -->
+                <div class="w-full lg:w-3/4">
+                    <!-- Sort & Grid Info Header -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-4 rounded-3xl border border-slate-100 shadow-sm mb-6">
+                        <div class="text-sm text-slate-500">
+                            พบสินค้า <span id="product-count" class="font-bold text-indigo-600">0</span> รายการ
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <span class="text-xs text-slate-400 shrink-0">เรียงตาม:</span>
+                            <select id="sort-select" onchange="sortProducts()" class="text-sm bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full focus:outline-none focus:border-indigo-500 cursor-pointer w-full sm:w-auto">
+                                <option value="popular">ยอดนิยม</option>
+                                <option value="price-asc">ราคา: ต่ำ - สูง</option>
+                                <option value="price-desc">ราคา: สูง - ต่ำ</option>
+                                <option value="rating">เรตติ้งดีที่สุด</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Products list -->
+                    <div id="shop-products-grid" class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                        <!-- Dynamic content inject -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PRODUCT DETAIL PAGE -->
+        <section id="page-detail" class="hidden container mx-auto px-4 py-8">
+            <button onclick="navigateTo('shop')" class="text-indigo-600 hover:text-indigo-800 text-sm font-semibold flex items-center gap-1 mb-6 group">
+                <i data-lucide="arrow-left" class="w-4 h-4 transition-transform group-hover:-translate-x-1"></i>
+                <span>ย้อนกลับไปหน้าผลิตภัณฑ์</span>
+            </button>
+
+            <!-- Detail Grid Layout -->
+            <div id="product-detail-container" class="bg-white rounded-3xl border border-slate-100 shadow-xl p-6 md:p-8">
+                <!-- Content will inject here -->
+            </div>
+
+            <!-- Related Products -->
+            <div class="mt-16">
+                <h3 class="text-xl font-bold text-slate-900 mb-6">สินค้าที่คุณอาจชื่นชอบ</h3>
+                <div id="related-products-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Dynamic product inject -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CHECKOUT / CART PAGE -->
+        <section id="page-checkout" class="hidden container mx-auto px-4 py-8">
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-8 flex items-center gap-2">
+                <i data-lucide="credit-card" class="text-indigo-600"></i>
+                <span>ขั้นตอนการชำระเงิน</span>
+            </h2>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Address & Payment details Form -->
+                <div class="w-full lg:w-2/3 space-y-6">
+                    <!-- Progress Bar Step -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs text-indigo-600 font-bold uppercase tracking-wider">กระบวนการจัดส่ง</span>
+                            <span class="text-xs text-slate-400">กรอกข้อมูลให้ครบถ้วน</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div class="bg-indigo-600 h-full w-2/3 rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Address Info -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                        <h3 class="font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="map-pin" class="text-indigo-600"></i>
+                            <span>ที่อยู่สำหรับจัดส่ง</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 block mb-1">ชื่อผู้รับ *</label>
+                                <input type="text" id="chk-name" value="มูสลิม ยีสมาแอ็ง" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 block mb-1">เบอร์โทรศัพท์ติดต่อ *</label>
+                                <input type="text" id="chk-tel" value="099-123-4567" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="text-xs font-bold text-slate-400 block mb-1">ที่อยู่อย่างละเอียด (บ้านเลขที่, ถนน, ซอย) *</label>
+                                <textarea id="chk-address" rows="3" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm focus:outline-none focus:border-indigo-500">123/45 ถ.เทพกระษัตรี ต.รัษฎา อ.เมือง จ.ภูเก็ต 83000</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shipping Methods Option -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                        <h3 class="font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="truck" class="text-indigo-600"></i>
+                            <span>บริการจัดส่งที่คุณเลือก</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="border border-indigo-600 bg-indigo-50/40 p-4 rounded-2xl flex flex-col justify-between cursor-pointer">
+                                <div class="flex justify-between items-start">
+                                    <span class="font-bold text-slate-900 text-sm">Flash Express</span>
+                                    <input type="radio" name="shipping-method" value="flash" checked onchange="updateCheckoutPricing()" class="accent-indigo-600">
+                                </div>
+                                <div class="mt-4">
+                                    <span class="text-xs text-slate-400 block">ระยะเวลา: 1-2 วัน</span>
+                                    <span class="font-extrabold text-sm text-indigo-600">ฟรี (หรือ ฿50)</span>
+                                </div>
+                            </label>
+                            <label class="border border-slate-200 hover:border-indigo-600 p-4 rounded-2xl flex flex-col justify-between cursor-pointer">
+                                <div class="flex justify-between items-start">
+                                    <span class="font-bold text-slate-900 text-sm">EMS ไปรษณีย์ไทย</span>
+                                    <input type="radio" name="shipping-method" value="ems" onchange="updateCheckoutPricing()" class="accent-indigo-600">
+                                </div>
+                                <div class="mt-4">
+                                    <span class="text-xs text-slate-400 block">ระยะเวลา: 1-3 วัน</span>
+                                    <span class="font-extrabold text-sm text-slate-900">฿60.00</span>
+                                </div>
+                            </label>
+                            <label class="border border-slate-200 hover:border-indigo-600 p-4 rounded-2xl flex flex-col justify-between cursor-pointer">
+                                <div class="flex justify-between items-start">
+                                    <span class="font-bold text-slate-900 text-sm">Kerry Express</span>
+                                    <input type="radio" name="shipping-method" value="kerry" onchange="updateCheckoutPricing()" class="accent-indigo-600">
+                                </div>
+                                <div class="mt-4">
+                                    <span class="text-xs text-slate-400 block">ระยะเวลา: 1-2 วัน</span>
+                                    <span class="font-extrabold text-sm text-slate-900">฿80.00</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Gateways Options -->
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                        <h3 class="font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
+                            <i data-lucide="wallet" class="text-indigo-600"></i>
+                            <span>เลือกวิธีการชำระเงิน</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                            <label onclick="selectPayment('promptpay')" class="border border-indigo-600 bg-indigo-50/40 p-4 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer text-center">
+                                <div class="bg-indigo-100 text-indigo-600 p-2 rounded-xl">
+                                    <i data-lucide="qr-code" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-bold text-xs text-slate-900">PromptPay QR</span>
+                            </label>
+                            <label onclick="selectPayment('credit')" class="border border-slate-200 hover:border-indigo-600 p-4 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer text-center">
+                                <div class="bg-indigo-100 text-indigo-600 p-2 rounded-xl">
+                                    <i data-lucide="credit-card" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-bold text-xs text-slate-900">บัตรเครดิต/เดบิต</span>
+                            </label>
+                            <label onclick="selectPayment('cod')" class="border border-slate-200 hover:border-indigo-600 p-4 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer text-center">
+                                <div class="bg-indigo-100 text-indigo-600 p-2 rounded-xl">
+                                    <i data-lucide="hand-coins" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-bold text-xs text-slate-900">เก็บเงินปลายทาง (COD)</span>
+                            </label>
+                            <label onclick="selectPayment('wallet')" class="border border-slate-200 hover:border-indigo-600 p-4 rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer text-center">
+                                <div class="bg-indigo-100 text-indigo-600 p-2 rounded-xl">
+                                    <i data-lucide="smartphone" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-bold text-xs text-slate-900">TrueMoney Wallet</span>
+                            </label>
+                        </div>
+
+                        <!-- PromptPay QR Container -->
+                        <div id="payment-promptpay" class="bg-slate-50 p-6 rounded-2xl text-center space-y-4 max-w-sm mx-auto">
+                            <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold">PromptPay Scan</span>
+                            <div class="bg-white p-4 rounded-xl border inline-block">
+                                <!-- Dynamic styled simulated QR Code -->
+                                <div class="bg-slate-900 w-44 h-44 rounded-lg flex flex-col justify-center items-center text-white p-2">
+                                    <div class="bg-white p-2 rounded">
+                                        <div class="border-4 border-indigo-900 p-1">
+                                            <i data-lucide="qr-code" class="w-32 h-32 text-indigo-950"></i>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] mt-1 font-bold text-slate-300">NEXUS PROMPTPAY</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500">สแกนรหัสคิวอาร์ด้านบนด้วยแอปพลิเคชันธนาคารเพื่อทำธุรกรรมชำระเงิน <br><strong id="promptpay-qr-total" class="text-slate-900 text-sm">฿0.00</strong></p>
+                        </div>
+
+                        <!-- Credit Card Container -->
+                        <div id="payment-credit" class="hidden space-y-4 max-w-md mx-auto">
+                            <div>
+                                <label class="text-xs font-bold text-slate-400 block mb-1">เลขบัตรเครดิต</label>
+                                <input type="text" placeholder="1234 5678 9101 1121" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs font-bold text-slate-400 block mb-1">วันหมดอายุ (MM/YY)</label>
+                                    <input type="text" placeholder="12/28" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="text-xs font-bold text-slate-400 block mb-1">CVC / CVV</label>
+                                    <input type="password" placeholder="***" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COD Container -->
+                        <div id="payment-cod" class="hidden text-center bg-amber-50 p-6 rounded-2xl max-w-sm mx-auto">
+                            <i data-lucide="hand-coins" class="w-12 h-12 text-amber-600 mx-auto mb-2"></i>
+                            <h4 class="font-bold text-amber-800 text-sm">มีบริการจัดเก็บเงินปลายทาง</h4>
+                            <p class="text-xs text-amber-600 mt-1">กรุณาจัดเตรียมยอดเงินสดจำนวน <strong id="cod-total">฿0.00</strong> เพื่อชำระให้เจ้าหน้าที่ขนส่ง ณ วันส่งมอบสินค้า</p>
+                        </div>
+
+                        <!-- TrueMoney Wallet Container -->
+                        <div id="payment-wallet" class="hidden text-center bg-orange-50 p-6 rounded-2xl max-w-sm mx-auto">
+                            <span class="text-orange-600 text-lg font-extrabold block mb-2">TrueMoney Wallet</span>
+                            <input type="text" placeholder="เบอร์โทรศัพท์ทรูมันนี่ วอลเล็ท" class="w-full border border-orange-200 px-4 py-2 rounded-xl text-sm mb-3">
+                            <button class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-xl text-xs font-medium">ยืนยันเบอร์โทรศัพท์เพื่อรับ OTP</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Panel -->
+                <div class="w-full lg:w-1/3">
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-xl sticky top-32">
+                        <h3 class="font-bold text-lg text-slate-900 mb-6 pb-3 border-b">สรุปคำสั่งซื้อ</h3>
+
+                        <!-- Promo Code Input -->
+                        <div class="mb-6 flex gap-2">
+                            <input type="text" id="promo-code-input" placeholder="โค้ดส่วนลด (เช่น NEXUS50)" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-xs focus:outline-none focus:border-indigo-500 uppercase">
+                            <button onclick="applyPromoCode()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs px-4 py-2 rounded-xl font-bold transition">ใช้โค้ด</button>
+                        </div>
+                        <div id="promo-alert" class="hidden text-xs bg-emerald-50 text-emerald-800 p-2 rounded-lg mb-4 text-center"></div>
+
+                        <!-- Bill Line Items -->
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm text-slate-500">
+                                <span>ค่าสินค้าทั้งหมด</span>
+                                <span id="bill-subtotal">฿0.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-slate-500">
+                                <span>ค่าจัดส่ง</span>
+                                <span id="bill-shipping">฿0.00</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-rose-500 hidden" id="bill-discount-row">
+                                <span>ส่วนลด</span>
+                                <span id="bill-discount">-฿0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Grand Total -->
+                        <div class="border-t pt-4 mb-6">
+                            <div class="flex justify-between font-extrabold text-lg text-slate-950 mb-1">
+                                <span>ยอดสุทธิรวม</span>
+                                <span id="bill-total" class="text-indigo-600">฿0.00</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 block text-right">รวมภาษีมูลค่าเพิ่ม 7% แล้ว</span>
+                        </div>
+
+                        <!-- Place Order Button -->
+                        <button onclick="submitOrder()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-2xl font-bold text-sm shadow-lg shadow-indigo-200 transform hover:-translate-y-0.5 transition-all">
+                            ยืนยันการทำรายการชำระเงิน
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SLIDE-OUT CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden invisible transition-all duration-300">
+        <!-- Backdrop -->
+        <div onclick="toggleCartDrawer()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity duration-300"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex">
+            <!-- Content card -->
+            <div id="cart-drawer-content" class="w-screen max-w-md bg-white shadow-2xl flex flex-col translate-x-full drawer-transition">
+                <!-- Header -->
+                <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                    <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                        <i data-lucide="shopping-cart" class="text-indigo-600"></i>
+                        <span>ตะกร้าสินค้าของคุณ</span>
+                    </h3>
+                    <button onclick="toggleCartDrawer()" class="p-2 text-slate-400 hover:text-slate-900 transition">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Progressive Free Shipping Progress Bar -->
+                <div class="px-6 py-4 bg-indigo-50 border-b border-indigo-100">
+                    <div class="flex justify-between text-xs font-bold text-indigo-900 mb-2">
+                        <span id="shipping-progress-text">ซื้อเพิ่มอีก ฿1,500 เพื่อรับสิทธิ์ส่งฟรี!</span>
+                        <span id="shipping-progress-percent">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-200/60 h-2.5 rounded-full overflow-hidden">
+                        <div id="shipping-progress-bar" class="bg-indigo-600 h-full w-0 transition-all duration-500 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Products list in cart -->
+                <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar">
+                    <!-- Dynamic items injection -->
+                </div>
+
+                <!-- Footer Checkout Details -->
+                <div class="p-6 border-t border-slate-100 bg-slate-50">
+                    <div class="flex justify-between font-extrabold text-lg text-slate-950 mb-4">
+                        <span>ราคารวมยอด:</span>
+                        <span id="cart-drawer-total">฿0.00</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="toggleCartDrawer()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 py-3 rounded-2xl text-xs font-bold transition">ช้อปต่อไป</button>
+                        <button onclick="proceedToCheckout()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-2xl text-xs font-bold shadow-lg shadow-indigo-200 transition">ชำระสินค้าเลย</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OUT WISHLIST DRAWER -->
+    <div id="wishlist-drawer" class="fixed inset-0 z-50 overflow-hidden invisible transition-all duration-300">
+        <!-- Backdrop -->
+        <div onclick="toggleWishlistDrawer()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity duration-300"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex">
+            <!-- Content card -->
+            <div id="wishlist-drawer-content" class="w-screen max-w-md bg-white shadow-2xl flex flex-col translate-x-full drawer-transition">
+                <!-- Header -->
+                <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                    <h3 class="font-extrabold text-lg text-slate-900 flex items-center gap-2">
+                        <i data-lucide="heart" class="text-rose-500 fill-rose-500"></i>
+                        <span>รายการโปรดของคุณ</span>
+                    </h3>
+                    <button onclick="toggleWishlistDrawer()" class="p-2 text-slate-400 hover:text-slate-900 transition">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <!-- Products list in wishlist -->
+                <div id="wishlist-drawer-items" class="flex-grow overflow-y-auto p-6 space-y-4 no-scrollbar">
+                    <!-- Dynamic items injection -->
+                </div>
+
+                <!-- Wishlist Empty Action -->
+                <div class="p-6 border-t border-slate-100 bg-slate-50">
+                    <button onclick="navigateTo('shop'); toggleWishlistDrawer()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-2xl text-xs font-bold shadow-lg transition">ค้นหาสินค้าที่อยากได้เพิ่ม</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTHENTICATION DIALOG MODAL -->
+    <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs hidden">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border p-6 relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-xl font-extrabold text-slate-900 mb-4 text-center">เข้าสู่ระบบ / ลงทะเบียนผู้ใช้งาน</h3>
+            <p class="text-xs text-slate-400 text-center mb-6">กรอกข้อมูลเพื่อเชื่อมต่อกับสิทธิประโยชน์โปรโมชันพิเศษจากเรา</p>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">อีเมลผู้ใช้งาน</label>
+                    <input type="email" placeholder="email@domain.com" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm" required>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-400 block mb-1">รหัสผ่าน</label>
+                    <input type="password" placeholder="••••••••" class="w-full border border-slate-200 px-4 py-2 rounded-xl text-sm" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-xl text-sm font-bold shadow-lg transition">เข้าสู่ระบบ</button>
+            </form>
+            <div class="mt-4 text-center text-xs text-slate-400">
+                ยังไม่มีบัญชีกับทางร้านใช่ไหม? <a href="#" class="text-indigo-600 hover:underline">สมัครสมาชิกฟรี</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION POPUP (REPLACES ALERTS) -->
+    <div id="notification-toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <div class="bg-indigo-600 text-white p-1 rounded-full" id="toast-icon-container">
+            <i data-lucide="check" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm" id="toast-title">ความเคลื่อนไหว</h4>
+            <p class="text-xs text-slate-300 mt-0.5" id="toast-message">รายละเอียดข้อความแจ้งเตือน</p>
+        </div>
+    </div>
+
+    <!-- ORDER COMPLETE MODAL -->
+    <div id="order-complete-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border p-8 text-center relative">
+            <div class="bg-emerald-100 text-emerald-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check-circle" class="w-10 h-10"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">ทำรายการสำเร็จเสร็จสิ้น!</h3>
+            <p class="text-xs text-slate-500 mb-6">ขอบพระคุณสำหรับความไว้วางใจในการทำคำสั่งซื้อกับ NEXUS ทีมงานกำลังเร่งจัดเตรียมจัดส่งสินค้า</p>
+            <div class="bg-slate-50 p-4 rounded-2xl text-left text-xs text-slate-600 mb-6 space-y-2">
+                <div><strong>เลขออเดอร์อ้างอิง:</strong> <span class="text-indigo-600 font-bold" id="order-id-display">NX-1234567890</span></div>
+                <div><strong>ผู้รับสินค้า:</strong> <span id="order-recipient-display">มูสลิม ยีสมาแอ็ง</span></div>
+                <div><strong>ยอดเงินทำรายการสุทธิ:</strong> <span id="order-total-display">฿1,500.00</span></div>
+            </div>
+            <button onclick="closeOrderCompleteModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-2xl text-sm font-bold shadow-lg transition">กลับไปยังหน้าแรกของร้าน</button>
+        </div>
+    </div>
+
+    <!-- SIZE GUIDE MODAL -->
+    <div id="size-guide-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs hidden">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl border p-6 relative">
+            <button onclick="closeSizeGuideModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                <i data-lucide="ruler" class="text-indigo-600"></i>
+                <span>ตารางแนะนำไซส์สินค้า (Size Guide)</span>
+            </h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50">
+                            <th class="p-3 border-b border-slate-200 font-bold">ขนาด</th>
+                            <th class="p-3 border-b border-slate-200 font-bold">รอบอก (นิ้ว)</th>
+                            <th class="p-3 border-b border-slate-200 font-bold">ความยาวเสื้อ (นิ้ว)</th>
+                            <th class="p-3 border-b border-slate-200 font-bold">ความยาวแขน (นิ้ว)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-600">
+                        <tr class="hover:bg-slate-50/50">
+                            <td class="p-3 border-b">S</td>
+                            <td class="p-3 border-b">38 - 40</td>
+                            <td class="p-3 border-b">27</td>
+                            <td class="p-3 border-b">8.5</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/50">
+                            <td class="p-3 border-b">M</td>
+                            <td class="p-3 border-b">40 - 42</td>
+                            <td class="p-3 border-b">28</td>
+                            <td class="p-3 border-b">9.0</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/50">
+                            <td class="p-3 border-b">L</td>
+                            <td class="p-3 border-b">42 - 44</td>
+                            <td class="p-3 border-b">29</td>
+                            <td class="p-3 border-b">9.5</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50/50">
+                            <td class="p-3 border-b">XL</td>
+                            <td class="p-3 border-b">44 - 46</td>
+                            <td class="p-3 border-b">30</td>
+                            <td class="p-3 border-b">10.0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-400 mt-4">* ค่าการวัดอาจมีความเบี่ยงเบนเล็กน้อย 0.5 - 1 นิ้วขึ้นอยู่กับรูปทรงและชนิดผ้าของสินค้าแต่ละตัว</p>
+        </div>
+    </div>
+
+    <!-- FOOTER - ข้อมูลทางกฎหมายและความน่าเชื่อถือ -->
+    <footer class="bg-slate-900 text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <!-- Brand & Contact Us -->
+            <div class="space-y-4">
+                <a href="#" onclick="navigateTo('home')" class="flex items-center gap-2">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-wider text-white">NEXUS<span class="text-indigo-500">.</span></span>
+                </a>
+                <p class="text-xs text-slate-500 leading-relaxed">สัมผัสประสบการณ์ช้อปปิ้งออนไลน์ที่หรูหรา รวดเร็ว และมั่นใจได้เต็มเปี่ยม พร้อมความปลอดภัยระดับสากล</p>
+                <div class="space-y-2 text-xs">
+                    <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-indigo-500"></i><span>02-123-4567</span></div>
+                    <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-indigo-500"></i><span>support@nexus.com</span></div>
+                    <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-indigo-500"></i><span>ภูเก็ต, ประเทศไทย</span></div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div>
+                <h4 class="font-extrabold text-sm text-white mb-4">หมวดหมู่แนะนำ</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" onclick="showCategory('Apparel')" class="hover:text-white transition">เสื้อผ้าผู้หญิง & ผู้ชาย</a></li>
+                    <li><a href="#" onclick="showCategory('Shoes')" class="hover:text-white transition">รองเท้ากีฬา & ลำลอง</a></li>
+                    <li><a href="#" onclick="showCategory('Gadget')" class="hover:text-white transition">อุปกรณ์เสริมอัจฉริยะ</a></li>
+                    <li><a href="#" onclick="navigateTo('shop')" class="hover:text-white transition">แบรนด์แนะนำชั้นนำ</a></li>
+                </ul>
+            </div>
+
+            <!-- Shop Policies -->
+            <div>
+                <h4 class="font-extrabold text-sm text-white mb-4">นโยบายและการดูแล</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-white transition">นโยบายความเป็นส่วนตัว (Privacy Policy)</a></li>
+                    <li><a href="#" class="hover:text-white transition">นโยบายการเปลี่ยนและคืนสินค้าภายใน 7 วัน</a></li>
+                    <li><a href="#" class="hover:text-white transition">การติดตามพัสดุและจัดส่ง</a></li>
+                    <li><a href="#" class="hover:text-white transition">วิธีการรับคะแนนสะสมเมมเบอร์</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Medias & Trust Badges -->
+            <div class="space-y-4">
+                <h4 class="font-extrabold text-sm text-white mb-4">ติดตามและไว้วางใจเรา</h4>
+                <div class="flex gap-3">
+                    <a href="#" class="bg-slate-800 hover:bg-indigo-600 hover:text-white p-2 rounded-full transition"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="bg-slate-800 hover:bg-rose-500 hover:text-white p-2 rounded-full transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="bg-slate-800 hover:bg-slate-700 hover:text-white p-2 rounded-full transition"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="bg-slate-800 hover:bg-green-600 hover:text-white p-2 rounded-full transition"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+                </div>
+                <!-- Trust Badge Simulation -->
+                <div class="bg-slate-800 p-3 rounded-2xl flex items-center justify-between border border-slate-700 gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-slate-700 p-1.5 rounded-lg text-emerald-400 font-extrabold text-[10px]">DBD</div>
+                        <span class="text-[9px] text-slate-400 leading-tight block font-semibold">Registered <br><span class="text-[8px] text-slate-500">ทะเบียนพาณิชย์อิเล็กทรอนิกส์</span></span>
+                    </div>
+                    <i data-lucide="shield" class="w-5 h-5 text-emerald-400"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-4 pt-8 border-t border-slate-800 text-center flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-slate-500">© 2026 NEXUS. All rights reserved.</p>
+            <div class="text-xs bg-slate-800/80 px-4 py-2 rounded-full border border-slate-700/50 flex items-center gap-2 text-indigo-400 font-semibold shadow-inner">
+                <i data-lucide="code" class="w-4 h-4"></i>
+                <span>ผู้พัฒนาเว็บไซต์: <strong>Muslim Yisamaeng</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PRODUCT DATABASE (MOCK DATA) -->
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "เสื้อฮู้ด Oversized Streetwear ญี่ปุ่น",
+                category: "Apparel",
+                price: 1190,
+                originalPrice: 1890,
+                rating: 4.8,
+                reviewsCount: 124,
+                description: "เสื้อฮู้ดดี้ทรงหลวม Oversized สกรีนลายกราฟิกแนวสตรีทแวร์เกียวโต ผลิตจากคอตตอนหนานุ่มพิเศษ 350g เก็บอุณหภูมิได้พอเหมาะ กันหนาวดีเยี่ยมและระบายความร้อนได้ดี ทรงสวยใส่ได้ชาย-หญิง",
+                mainImage: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=600",
+                hoverImage: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&q=80&w=600",
+                colors: ["สีดำ", "สีเทา", "สีขาว"],
+                sizes: ["S", "M", "L", "XL"],
+                spec: "Cotton 100% / หนา 320g",
+                isBestSeller: true,
+                isFeatured: true
+            },
+            {
+                id: 2,
+                name: "รองเท้าผ้าใบสปอร์ตรุ่น Air Dynamic Pro",
+                category: "Shoes",
+                price: 2490,
+                originalPrice: 3500,
+                rating: 4.9,
+                reviewsCount: 89,
+                description: "รองเท้ากีฬาและวิ่งน้ำหนักเบาพิเศษ พื้นชั้นล่างผลิตจากยางเกรดทหารเสริม Carbon Plate ป้องกันอาการเจ็บรองช้ำ โอบกระชับฝ่าเท้าด้วยวัสดุถักทอมือแบบยืดหยุ่นรอบทิศทาง วิ่งเบาสบายตลอดเส้นทาง",
+                mainImage: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600",
+                hoverImage: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=600",
+                colors: ["สีแดงดุดัน", "สีดำสนิท", "สีฟ้านีออน"],
+                sizes: ["39", "40", "41", "42", "43"],
+                spec: "Phylon Midsole / Ortholite Insole",
+                isBestSeller: true,
+                isFeatured: false
+            },
+            {
+                id: 3,
+                name: "หูฟังครอบหัวบลูทูธ ANC Pro-Silence",
+                category: "Gadget",
+                price: 3890,
+                originalPrice: 5900,
+                rating: 4.7,
+                reviewsCount: 156,
+                description: "เพลิดเพลินกับเสียงแบบไร้สัญญาณรบกวนด้วยไดรเวอร์ขนาด 40 มม. ระบบเสียง Hi-Res ไร้สายที่แท้จริง แบตเตอรี่อึดใช้งานได้นานกว่า 40 ชั่วโมงต่อการชาร์จเพียงครั้งเดียว สวมใส่สบายด้วยโฟมจดจำสรีระหู",
+                mainImage: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=600",
+                hoverImage: "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&q=80&w=600",
+                colors: ["สีกรมท่า", "สีเทาเงิน", "สีครีมมี่"],
+                sizes: ["Free Size"],
+                spec: "Bluetooth 5.3 / Active Noise Cancelling",
+                isBestSeller: true,
+                isFeatured: true
+            },
+            {
+                id: 4,
+                name: "แจ็กเก็ตยีนส์ฟอกหนังสตรีทพรีเมียม Denim V1",
+                category: "Apparel",
+                price: 1590,
+                originalPrice: 2490,
+                rating: 4.6,
+                reviewsCount: 75,
+                description: "แจ็กเก็ตยีนส์คลาสสิกฟอกสีหรูหรา ตัดต่อกระเป๋าด้านหน้าด้วยดีไซน์สุดสมาร์ท โครงเย็บหนาถึงสามชั้นเพื่อความทนทาน สีไม่ตกและทรงไม่เบี้ยวหลังซัก ดูดีทั้งสไตล์ลำลองหรือกึ่งทางการ",
+                mainImage: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&q=80&w=600",
+                hoverImage: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&q=80&w=600",
+                colors: ["สียีนส์อ่อน", "สียีนส์เข้ม"],
+                sizes: ["M", "L", "XL"],
+                spec: "14oz Premium Selvedge Denim",
+                isBestSeller: false,
+                isFeatured: true
+            },
+            {
+                id: 5,
+                name: "นาฬิกาสมาร์ทวอทช์ Active Pro-Fitness",
+                category: "Gadget",
+                price: 2990,
+                originalPrice: 4290,
+                rating: 4.8,
+                reviewsCount: 92,
+                description: "คู่หูคนรักสุขภาพ วัดอัตราการเต้นของหัวใจแบบเรียลไทม์, ตรวจจับการนอนหลับ และมี GPS ในตัวพร้อมโหมดออกกำลังกายกว่า 120 ชนิด หน้าจอแสดงผลแบบ AMOLED คมชัดแม้อยู่กลางแดดจ้า กันน้ำระดับ 5ATM",
+                mainImage: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600",
+                hoverImage: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=600",
+                colors: ["สีดาร์กเกรย์", "สีโรสโกลด์", "สีเงินพลาตินัม"],
+                sizes: ["42mm", "46mm"],
+                spec: "AMOLED 1.43' / GPS ในตัว",
+                isBestSeller: false,
+                isFeatured: true
+            },
+            {
+                id: 6,
+                name: "รองเท้าลำลองหนังกลับคลาสสิก Urban Sneaker",
+                category: "Shoes",
+                price: 1990,
+                originalPrice: 2890,
+                rating: 4.5,
+                reviewsCount: 43,
+                description: "รองเท้าหนังกลับชั้นดี ซับในระบายอากาศได้ดีไม่ทิ้งกลิ่นอับ พื้นยางทนการสึกหรอและกันลื่น เหมาะสำหรับสวมใส่เที่ยวในวันสบายๆ หรือใส่ไปทำงาน ให้ความหรูหราเข้ากับทุกชุดได้อย่างไม่ขัดตา",
+                mainImage: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&q=80&w=600",
+                hoverImage: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=600",
+                colors: ["สีน้ำตาลทราย", "สีเขียวทหาร", "สีเทาควันบุหรี่"],
+                sizes: ["40", "41", "42", "43", "44"],
+                spec: "Suede Leather / Rubber Outsole",
+                isBestSeller: false,
+                isFeatured: false
+            }
+        ];
+
+        // Global State variables
+        let cart = [];
+        let wishlist = [];
+        let currentProduct = null;
+        let selectedSize = '';
+        let selectedColor = '';
+        let activePromoCode = '';
+        let discountAmount = 0;
+        let activePage = 'home';
+        let currentFilterCategory = 'All';
+        let priceLimit = 10000;
+        let ratingLimit = 0;
+        let searchQuery = '';
+
+        // Initial setup on load
+        window.onload = function() {
+            lucide.createIcons();
+            renderBestSellers();
+            renderShopProducts();
+            updateCartUI();
+            updateWishlistUI();
+            selectPayment('promptpay');
+        };
+
+        // Navigation
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-shop').classList.add('hidden');
+            document.getElementById('page-detail').classList.add('hidden');
+            document.getElementById('page-checkout').classList.add('hidden');
+
+            // Show active page
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            activePage = pageId;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Toggler
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Drawers State controllers
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const content = document.getElementById('cart-drawer-content');
+            
+            if(drawer.classList.contains('invisible')) {
+                drawer.classList.remove('invisible');
+                setTimeout(() => content.classList.remove('translate-x-full'), 50);
+            } else {
+                content.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('invisible'), 300);
+            }
+        }
+
+        function toggleWishlistDrawer() {
+            const drawer = document.getElementById('wishlist-drawer');
+            const content = document.getElementById('wishlist-drawer-content');
+            
+            if(drawer.classList.contains('invisible')) {
+                drawer.classList.remove('invisible');
+                setTimeout(() => content.classList.remove('translate-x-full'), 50);
+            } else {
+                content.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('invisible'), 300);
+            }
+        }
+
+        // Search Handlers
+        function handleSearch(event) {
+            if(event.key === 'Enter') {
+                triggerSearch();
+            }
+        }
+
+        function triggerSearch() {
+            const val = document.getElementById('search-input').value.trim();
+            searchQuery = val.toLowerCase();
+            navigateTo('shop');
+            filterProducts();
+        }
+
+        // Render Best Sellers (Home)
+        function renderBestSellers() {
+            const grid = document.getElementById('best-sellers-grid');
+            grid.innerHTML = '';
+            
+            const bestSellers = products.filter(p => p.isBestSeller);
+            bestSellers.forEach(product => {
+                grid.innerHTML += createProductCardHTML(product);
+            });
+            lucide.createIcons();
+        }
+
+        // Product category click handler
+        function showCategory(category) {
+            navigateTo('shop');
+            const radios = document.getElementsByName('category-filter');
+            radios.forEach(radio => {
+                if (radio.value === category) radio.checked = true;
+            });
+            currentFilterCategory = category;
+            filterProducts();
+        }
+
+        // Render Shop/Catalog Items with conditions
+        function renderShopProducts(filteredList = products) {
+            const grid = document.getElementById('shop-products-grid');
+            document.getElementById('product-count').innerText = filteredList.length;
+            grid.innerHTML = '';
+
+            if (filteredList.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-slate-400">
+                        <i data-lucide="package-open" class="w-16 h-16 mx-auto mb-4 text-slate-300"></i>
+                        <p class="font-bold">ไม่พบสินค้าที่คุณกำลังมองหา</p>
+                        <p class="text-xs mt-1">กรุณาลองปรับเปลี่ยนตัวกรอง หรือค้นหาคำใหม่อีกครั้ง</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filteredList.forEach(product => {
+                grid.innerHTML += createProductCardHTML(product);
+            });
+            lucide.createIcons();
+        }
+
+        // Custom template for e-commerce Product Cards
+        function createProductCardHTML(product) {
+            const isFav = wishlist.includes(product.id) ? 'fill-rose-500 text-rose-500' : 'text-slate-400 hover:text-rose-500';
+            const originalPriceBadge = product.originalPrice ? `<span class="text-xs text-slate-400 line-through">฿${product.originalPrice.toLocaleString()}</span>` : '';
+            const discountBadge = product.originalPrice ? `<span class="bg-rose-100 text-rose-600 text-[10px] px-2 py-0.5 rounded-full font-bold">ลดพิเศษ</span>` : '';
+
+            return `
+                <div class="group bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between relative">
+                    <!-- Wishlist absolute button -->
+                    <button onclick="toggleWishlist(${product.id}, event)" class="absolute top-3 right-3 bg-white/80 backdrop-blur-md p-2 rounded-full shadow-md z-10 transition transform active:scale-95">
+                        <i data-lucide="heart" class="w-4 h-4 ${isFav} transition-colors"></i>
+                    </button>
+                    
+                    <!-- Product image gallery box -->
+                    <div onclick="viewProductDetail(${product.id})" class="h-44 sm:h-56 overflow-hidden cursor-pointer relative bg-slate-50">
+                        <img src="${product.mainImage}" alt="${product.name}" 
+                             class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105" 
+                             id="p-img-${product.id}"
+                             onmouseover="this.src='${product.hoverImage}'" 
+                             onmouseout="this.src='${product.mainImage}'"
+                             onerror="this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=400'"
+                        >
+                    </div>
+
+                    <!-- Details of card -->
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] text-indigo-600 font-bold tracking-wider uppercase">${product.category === 'Apparel' ? 'เสื้อผ้าแฟชั่น' : product.category === 'Shoes' ? 'รองเท้า' : 'อุปกรณ์ไอที'}</span>
+                            <h3 onclick="viewProductDetail(${product.id})" class="font-bold text-slate-800 text-xs sm:text-sm mt-1 mb-2 hover:text-indigo-600 cursor-pointer line-clamp-2 min-h-[40px]">
+                                ${product.name}
+                            </h3>
+                            <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                <span class="font-semibold text-slate-700">${product.rating}</span>
+                                <span class="text-slate-400">(${product.reviewsCount})</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-baseline gap-2 flex-wrap mb-4">
+                                <span class="font-extrabold text-indigo-600 text-sm sm:text-lg">฿${product.price.toLocaleString()}</span>
+                                ${originalPriceBadge}
+                                ${discountBadge}
+                            </div>
+                            <button onclick="quickAddToCart(${product.id}, event)" class="w-full bg-slate-900 hover:bg-indigo-600 text-white text-xs py-2 rounded-xl font-bold transition flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                <span>เพิ่มลงตะกร้า</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Filtering Mechanics
+        function filterProducts() {
+            // Get Category Radio Value
+            const categoryRadios = document.getElementsByName('category-filter');
+            for (let radio of categoryRadios) {
+                if(radio.checked) {
+                    currentFilterCategory = radio.value;
+                    break;
+                }
+            }
+
+            // Get Rating Radio Value
+            const ratingRadios = document.getElementsByName('rating-filter');
+            for(let radio of ratingRadios) {
+                if(radio.checked) {
+                    ratingLimit = parseFloat(radio.value);
+                    break;
+                }
+            }
+
+            let filtered = products.filter(product => {
+                const matchCategory = currentFilterCategory === 'All' || product.category === currentFilterCategory;
+                const matchPrice = product.price <= priceLimit;
+                const matchRating = product.rating >= ratingLimit;
+                const matchSearch = product.name.toLowerCase().includes(searchQuery) || 
+                                    product.description.toLowerCase().includes(searchQuery);
+
+                return matchCategory && matchPrice && matchRating && matchSearch;
+            });
+
+            // After filtering, sort the products
+            sortProducts(filtered);
+        }
+
+        // Update Slider price
+        function updatePriceFilter(val) {
+            priceLimit = parseInt(val);
+            document.getElementById('price-slider-label').innerText = `฿${priceLimit.toLocaleString()}`;
+        }
+
+        // Reset Filter settings
+        function resetFilters() {
+            document.getElementById('price-range').value = 10000;
+            updatePriceFilter(10000);
+            
+            document.getElementsByName('category-filter')[0].checked = true;
+            document.getElementsByName('rating-filter')[0].checked = true;
+            document.getElementById('search-input').value = '';
+            
+            currentFilterCategory = 'All';
+            ratingLimit = 0;
+            searchQuery = '';
+            
+            filterProducts();
+        }
+
+        // Sort items engine
+        function sortProducts(listToSort = null) {
+            const sortType = document.getElementById('sort-select').value;
+            let currentList = listToSort || products;
+
+            // If we are showing a filtered state, keep that state
+            if(!listToSort) {
+                // Determine current list based on active page state
+                const categoryRadios = document.getElementsByName('category-filter');
+                let cat = 'All';
+                for (let r of categoryRadios) { if(r.checked) { cat = r.value; break; } }
+                
+                currentList = products.filter(product => {
+                    const matchCategory = cat === 'All' || product.category === cat;
+                    const matchPrice = product.price <= priceLimit;
+                    const matchRating = product.rating >= ratingLimit;
+                    const matchSearch = product.name.toLowerCase().includes(searchQuery);
+                    return matchCategory && matchPrice && matchRating && matchSearch;
+                });
+            }
+
+            let sorted = [...currentList];
+
+            if(sortType === 'price-asc') {
+                sorted.sort((a,b) => a.price - b.price);
+            } else if (sortType === 'price-desc') {
+                sorted.sort((a,b) => b.price - a.price);
+            } else if (sortType === 'rating') {
+                sorted.sort((a,b) => b.rating - a.rating);
+            } else {
+                // Popular fallback
+                sorted.sort((a,b) => b.reviewsCount - a.reviewsCount);
+            }
+
+            renderShopProducts(sorted);
+        }
+
+        // View Detailed product page
+        function viewProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if(!product) return;
+            currentProduct = product;
+            selectedColor = product.colors[0] || '';
+            selectedSize = product.sizes[0] || '';
+
+            navigateTo('detail');
+
+            const container = document.getElementById('product-detail-container');
+            const originalPriceBadge = product.originalPrice ? `<span class="text-sm text-slate-400 line-through">฿${product.originalPrice.toLocaleString()}</span>` : '';
+            const discountBadge = product.originalPrice ? `<span class="bg-rose-100 text-rose-600 text-xs px-3 py-1 rounded-full font-bold">ลดราคาพิเศษ</span>` : '';
+
+            // Render details dynamically
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- Images section -->
+                    <div>
+                        <div class="bg-slate-50 rounded-2xl overflow-hidden h-80 sm:h-[450px] border mb-4 relative">
+                            <img src="${product.mainImage}" alt="${product.name}" id="detail-main-img" class="w-full h-full object-cover transition duration-300">
+                        </div>
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="border rounded-xl overflow-hidden h-20 cursor-pointer hover:border-indigo-600 border-indigo-600" onclick="updateDetailImage('${product.mainImage}', this)">
+                                <img src="${product.mainImage}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="border rounded-xl overflow-hidden h-20 cursor-pointer hover:border-indigo-600" onclick="updateDetailImage('${product.hoverImage}', this)">
+                                <img src="${product.hoverImage}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="border rounded-xl overflow-hidden h-20 cursor-pointer hover:border-indigo-600" onclick="updateDetailImage('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=400', this)">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover">
+                            </div>
+                            <div class="border rounded-xl overflow-hidden h-20 cursor-pointer hover:border-indigo-600" onclick="updateDetailImage('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=400', this)">
+                                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details contents -->
+                    <div class="space-y-6">
+                        <div>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">${product.category} COLLECTION</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">${product.name}</h2>
+                            <div class="flex items-center gap-2 mt-3">
+                                <div class="flex text-amber-400">
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+                                </div>
+                                <span class="text-sm text-slate-600 font-medium">${product.rating} ดาว</span>
+                                <span class="text-slate-300">|</span>
+                                <span class="text-sm text-indigo-600 hover:underline cursor-pointer">${product.reviewsCount} รีวิวผู้ใช้จริง</span>
+                            </div>
+                        </div>
+
+                        <!-- Price display -->
+                        <div class="bg-slate-50 p-4 rounded-2xl flex items-baseline gap-4">
+                            <span class="text-3xl font-extrabold text-indigo-600">฿${product.price.toLocaleString()}</span>
+                            ${originalPriceBadge}
+                            ${discountBadge}
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900 mb-2">รายละเอียดสินค้า</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">${product.description}</p>
+                        </div>
+
+                        <!-- Technical Spec -->
+                        <div class="text-xs bg-slate-50 p-4 rounded-xl space-y-1">
+                            <div><strong class="text-slate-700">วัสดุของสินค้า:</strong> <span class="text-slate-500">${product.spec}</span></div>
+                            <div><strong class="text-slate-700">การรับประกัน:</strong> <span class="text-slate-500">รับประกันคุณภาพสินค้านาน 1 ปีเต็ม</span></div>
+                        </div>
+
+                        <!-- Color selection -->
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900 mb-2">ตัวเลือกสีผลิตภัณฑ์:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.colors.map((c, i) => `
+                                    <button onclick="selectColorOption('${c}', this)" class="border px-4 py-1.5 rounded-xl text-xs font-semibold hover:border-indigo-600 ${i === 0 ? 'border-indigo-600 bg-indigo-50/50 text-indigo-600' : 'border-slate-200 text-slate-700'}">
+                                        ${c}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Size Selection & Size Guide Trigger -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-sm text-slate-900">เลือกขนาดสินค้า:</h4>
+                                <button onclick="openSizeGuideModal()" class="text-indigo-600 hover:underline text-xs flex items-center gap-1">
+                                    <i data-lucide="ruler" class="w-3.5 h-3.5"></i>
+                                    <span>ตารางเทียบไซส์</span>
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${product.sizes.map((s, i) => `
+                                    <button onclick="selectSizeOption('${s}', this)" class="border px-4 py-1.5 rounded-xl text-xs font-semibold hover:border-indigo-600 ${i === 0 ? 'border-indigo-600 bg-indigo-50/50 text-indigo-600' : 'border-slate-200 text-slate-700'}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- CTA Actions buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4 border-t">
+                            <button onclick="addToCartDetail()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-2xl shadow-lg shadow-indigo-200 transform active:scale-98 transition flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-cart"></i>
+                                <span>เพิ่มสินค้าลงในตะกร้า</span>
+                            </button>
+                            <button onclick="toggleWishlistDetail(${product.id})" class="border border-slate-200 hover:bg-slate-50 px-6 py-3 rounded-2xl flex items-center justify-center gap-2 font-bold text-slate-700 transition">
+                                <i data-lucide="heart" id="detail-heart-icon" class="w-5 h-5 ${wishlist.includes(product.id) ? 'fill-rose-500 text-rose-500' : 'text-slate-400'}"></i>
+                                <span>บันทึกชื่นชอบ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Related Products logic
+            const related = products.filter(p => p.category === product.category && p.id !== product.id);
+            const relatedGrid = document.getElementById('related-products-grid');
+            relatedGrid.innerHTML = '';
+            related.slice(0, 4).forEach(rp => {
+                relatedGrid.innerHTML += createProductCardHTML(rp);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Change images inside detail page gallery
+        function updateDetailImage(url, element) {
+            document.getElementById('detail-main-img').src = url;
+            // Clear borders on thumbnails
+            const thumbnails = element.parentElement.children;
+            for(let th of thumbnails) {
+                th.classList.remove('border-indigo-600');
+            }
+            element.classList.add('border-indigo-600');
+        }
+
+        // Color and size click binders
+        function selectColorOption(color, element) {
+            selectedColor = color;
+            const buttons = element.parentElement.children;
+            for(let btn of buttons) {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'text-indigo-600');
+                btn.classList.add('border-slate-200', 'text-slate-700');
+            }
+            element.classList.add('border-indigo-600', 'bg-indigo-50/50', 'text-indigo-600');
+        }
+
+        function selectSizeOption(size, element) {
+            selectedSize = size;
+            const buttons = element.parentElement.children;
+            for(let btn of buttons) {
+                btn.classList.remove('border-indigo-600', 'bg-indigo-50/50', 'text-indigo-600');
+                btn.classList.add('border-slate-200', 'text-slate-700');
+            }
+            element.classList.add('border-indigo-600', 'bg-indigo-50/50', 'text-indigo-600');
+        }
+
+        // Quick add action (directly from card)
+        function quickAddToCart(productId, event) {
+            if(event) event.stopPropagation();
+            const product = products.find(p => p.id === productId);
+            if(!product) return;
+
+            const cartItem = {
+                product,
+                color: product.colors[0] || 'Default',
+                size: product.sizes[0] || 'Default',
+                quantity: 1
+            };
+
+            addToCartState(cartItem);
+        }
+
+        // Add to cart from Product Detail page
+        function addToCartDetail() {
+            if(!currentProduct) return;
+            const cartItem = {
+                product: currentProduct,
+                color: selectedColor || 'Default',
+                size: selectedSize || 'Default',
+                quantity: 1
+            };
+            addToCartState(cartItem);
+        }
+
+        // Logic of adding cart to state & triggering Toast and mini-drawer animation
+        function addToCartState(item) {
+            // Check if item already exists with exact color and size
+            const existing = cart.find(x => x.product.id === item.product.id && x.color === item.color && x.size === item.size);
+            if(existing) {
+                existing.quantity++;
+            } else {
+                cart.push(item);
+            }
+            updateCartUI();
+            
+            // Notification toast
+            showToast("เพิ่มสินค้าลงตะกร้าสำเร็จ", `${item.product.name} (${item.color}, ${item.size})`, 'shopping-cart');
+
+            // Open Side-Cart Drawer smoothly
+            toggleCartDrawer();
+        }
+
+        // Update Shopping Cart components throughout website
+        function updateCartUI() {
+            // Update badges
+            const totalItems = cart.reduce((acc, curr) => acc + curr.quantity, 0);
+            
+            const badgeDesktop = document.getElementById('cart-badge-desktop');
+            const badgeMobile = document.getElementById('cart-badge-mobile');
+
+            if(totalItems > 0) {
+                badgeDesktop.classList.remove('hidden');
+                badgeDesktop.innerText = totalItems;
+                badgeMobile.classList.remove('hidden');
+                badgeMobile.innerText = totalItems;
+            } else {
+                badgeDesktop.classList.add('hidden');
+                badgeMobile.classList.add('hidden');
+            }
+
+            // Fill Side-Cart drawer items list
+            const cartDrawerItems = document.getElementById('cart-drawer-items');
+            cartDrawerItems.innerHTML = '';
+
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                cartDrawerItems.innerHTML = `
+                    <div class="h-full flex flex-col justify-center items-center text-center py-12 text-slate-400">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 text-slate-200 mb-4"></i>
+                        <p class="font-bold">ตะกร้าของคุณยังว่างเปล่า</p>
+                        <p class="text-xs mt-1">เริ่มต้นเลือกสินค้าที่คุณชอบใส่ลงตะกร้าได้เลย!</p>
+                    </div>
+                `;
+            } else {
+                cart.forEach((item, index) => {
+                    const priceSum = item.product.price * item.quantity;
+                    subtotal += priceSum;
+
+                    cartDrawerItems.innerHTML += `
+                        <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 relative group">
+                            <div class="w-20 h-20 bg-white rounded-xl overflow-hidden border shrink-0">
+                                <img src="${item.product.mainImage}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-grow flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-xs sm:text-sm text-slate-900 line-clamp-1">${item.product.name}</h4>
+                                    <span class="text-[10px] text-slate-400 block mt-1">ตัวเลือก: ${item.color} | ไซส์: ${item.size}</span>
+                                </div>
+                                <div class="flex justify-between items-center mt-2">
+                                    <div class="flex items-center gap-1.5 border rounded-lg bg-white px-2 py-0.5 scale-90">
+                                        <button onclick="adjustQuantity(${index}, -1)" class="text-slate-500 hover:text-indigo-600 p-1"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                                        <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+                                        <button onclick="adjustQuantity(${index}, 1)" class="text-slate-500 hover:text-indigo-600 p-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                                    </div>
+                                    <span class="font-extrabold text-xs text-indigo-600">฿${priceSum.toLocaleString()}</span>
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="absolute top-3 right-3 text-slate-300 hover:text-rose-500 transition">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+
+            // Real-time calculation in Cart UI
+            document.getElementById('cart-drawer-total').innerText = `฿${subtotal.toLocaleString()}`;
+            document.getElementById('mini-cart-total').innerText = `฿${subtotal.toLocaleString()}`;
+
+            // Handle Desktop mini-cart hover rendering
+            const miniList = document.getElementById('mini-cart-list');
+            miniList.innerHTML = '';
+            if (cart.length === 0) {
+                miniList.innerHTML = `<p class="text-xs text-center text-slate-400 py-4">ตะกร้าด่วนว่างเปล่า</p>`;
+            } else {
+                cart.slice(0, 3).forEach(item => {
+                    miniList.innerHTML += `
+                        <div class="flex gap-2 items-center text-xs">
+                            <img src="${item.product.mainImage}" class="w-8 h-8 rounded border object-cover">
+                            <div class="flex-grow">
+                                <span class="font-bold text-slate-800 line-clamp-1">${item.product.name}</span>
+                                <span class="text-[10px] text-slate-400">จำนวน: ${item.quantity}</span>
+                            </div>
+                            <span class="font-bold text-indigo-600">฿${(item.product.price * item.quantity).toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+                if(cart.length > 3) {
+                    miniList.innerHTML += `<p class="text-[10px] text-center text-slate-400 mt-1">และมีสินค้าอื่นๆ อีก ${cart.length - 3} ชิ้นในตะกร้า</p>`;
+                }
+            }
+
+            // Update Progressive free shipping banner (Goal target is 1,500 THB)
+            const target = 1500;
+            const progressPercent = Math.min((subtotal / target) * 100, 100);
+            const remaining = target - subtotal;
+
+            const progressBar = document.getElementById('shipping-progress-bar');
+            progressBar.style.width = `${progressPercent}%`;
+            document.getElementById('shipping-progress-percent').innerText = `${Math.round(progressPercent)}%`;
+
+            const textProgress = document.getElementById('shipping-progress-text');
+            if(subtotal >= target) {
+                textProgress.innerHTML = `🎉 ยินดีด้วยคุณได้รับสิทธิ์ <strong class="text-indigo-600">จัดส่งฟรีทั่วไทย!</strong>`;
+            } else {
+                textProgress.innerHTML = `ซื้อเพิ่มอีก <strong class="text-indigo-600">฿${remaining.toLocaleString()}</strong> เพื่อรับสิทธิ์ส่งฟรี!`;
+            }
+
+            lucide.createIcons();
+            updateCheckoutPricing();
+        }
+
+        // Adjust quantity in Cart drawer
+        function adjustQuantity(index, amount) {
+            cart[index].quantity += amount;
+            if(cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Delete from cart drawer
+        function removeFromCart(index) {
+            const removedItem = cart[index];
+            cart.splice(index, 1);
+            updateCartUI();
+            showToast("ลบสินค้าสำเร็จ", `นำ ${removedItem.product.name} ออกจากตะกร้าเรียบร้อย`, 'trash');
+        }
+
+        // Navigate to checkout sequence
+        function proceedToCheckout() {
+            if(cart.length === 0) {
+                showToast("ข้อมูลผิดพลาด", "กรุณาเลือกหยิบสินค้าลงตะกร้าก่อนดำเนินการชำระเงิน", 'x-circle');
+                return;
+            }
+            toggleCartDrawer();
+            navigateTo('checkout');
+        }
+
+        // Dynamic calculations inside Checkout view
+        function updateCheckoutPricing() {
+            const subtotal = cart.reduce((acc, curr) => acc + (curr.product.price * curr.quantity), 0);
+            
+            // Shipping options logic
+            let shippingFee = 0;
+            const shippingMethods = document.getElementsByName('shipping-method');
+            let chosenMethod = 'flash';
+            for(let method of shippingMethods) {
+                if(method.checked) {
+                    chosenMethod = method.value;
+                    break;
+                }
+            }
+
+            if(subtotal >= 1500) {
+                shippingFee = 0; // free shipping target achieved
+            } else {
+                if(chosenMethod === 'flash') shippingFee = 50;
+                else if (chosenMethod === 'ems') shippingFee = 60;
+                else if (chosenMethod === 'kerry') shippingFee = 80;
+            }
+
+            // Calculate Promo Code logic
+            if(activePromoCode === 'NEXUS50') {
+                discountAmount = 50;
+            } else if (activePromoCode === 'NEXUS10') {
+                discountAmount = Math.round(subtotal * 0.10);
+            } else {
+                discountAmount = 0;
+            }
+
+            const grandTotal = Math.max((subtotal + shippingFee) - discountAmount, 0);
+
+            // Set variables to DOM
+            const subtotalEl = document.getElementById('bill-subtotal');
+            const shippingEl = document.getElementById('bill-shipping');
+            const discountRowEl = document.getElementById('bill-discount-row');
+            const discountEl = document.getElementById('bill-discount');
+            const totalEl = document.getElementById('bill-total');
+
+            if(subtotalEl) {
+                subtotalEl.innerText = `฿${subtotal.toLocaleString()}`;
+                shippingEl.innerText = shippingFee === 0 ? 'ฟรีค่าจัดส่ง' : `฿${shippingFee.toLocaleString()}`;
+                
+                if(discountAmount > 0) {
+                    discountRowEl.classList.remove('hidden');
+                    discountEl.innerText = `-฿${discountAmount.toLocaleString()}`;
+                } else {
+                    discountRowEl.classList.add('hidden');
+                }
+
+                totalEl.innerText = `฿${grandTotal.toLocaleString()}`;
+
+                // Update payments visual states
+                document.getElementById('promptpay-qr-total').innerText = `฿${grandTotal.toLocaleString()}`;
+                document.getElementById('cod-total').innerText = `฿${grandTotal.toLocaleString()}`;
+            }
+        }
+
+        // Apply voucher / coupon code
+        function applyPromoCode() {
+            const inputVal = document.getElementById('promo-code-input').value.trim().toUpperCase();
+            const alertEl = document.getElementById('promo-alert');
+            
+            if(inputVal === 'NEXUS50') {
+                activePromoCode = 'NEXUS50';
+                alertEl.innerText = "รหัสรับสิทธิ์ลดค่าสินค้า 50 บาทเรียบร้อยแล้ว!";
+                alertEl.classList.remove('hidden');
+            } else if (inputVal === 'NEXUS10') {
+                activePromoCode = 'NEXUS10';
+                alertEl.innerText = "รหัสลดหย่อนค่าสินค้า 10% พร้อมนำไปหักแล้ว!";
+                alertEl.classList.remove('hidden');
+            } else {
+                activePromoCode = '';
+                alertEl.innerText = "ขออภัย: รหัสคูปองนี้หมดอายุหรือไม่ถูกต้อง";
+                alertEl.classList.remove('hidden');
+                alertEl.classList.replace('bg-emerald-50', 'bg-rose-50');
+                alertEl.classList.replace('text-emerald-800', 'text-rose-800');
+            }
+
+            updateCheckoutPricing();
+        }
+
+        // Toggle Payments Tab visuals
+        function selectPayment(method) {
+            // Hide all sub containers
+            document.getElementById('payment-promptpay').classList.add('hidden');
+            document.getElementById('payment-credit').classList.add('hidden');
+            document.getElementById('payment-cod').classList.add('hidden');
+            document.getElementById('payment-wallet').classList.add('hidden');
+
+            // Show active method sub container
+            document.getElementById(`payment-${method}`).classList.remove('hidden');
+
+            // Dynamic border highlight active state trigger
+            // Clear styles in selection buttons
+            const labels = document.querySelectorAll('[onclick^="selectPayment"]');
+            labels.forEach(label => {
+                label.classList.remove('border-indigo-600', 'bg-indigo-50/40');
+                label.classList.add('border-slate-200');
+            });
+
+            // Target click source trigger border
+            const activeLabel = Array.from(labels).find(l => l.getAttribute('onclick').includes(method));
+            if (activeLabel) {
+                activeLabel.classList.remove('border-slate-200');
+                activeLabel.classList.add('border-indigo-600', 'bg-indigo-50/40');
+            }
+        }
+
+        // Process final checkout Order Complete
+        function submitOrder() {
+            const chkName = document.getElementById('chk-name').value.trim();
+            const chkTel = document.getElementById('chk-tel').value.trim();
+            const chkAddress = document.getElementById('chk-address').value.trim();
+
+            if(!chkName || !chkTel || !chkAddress) {
+                showToast("ข้อมูลขาดหาย", "กรุณากรอกข้อมูลส่วนตัวสำหรับการจัดส่งสินค้าให้ครบทุกช่องก่อนสั่งซื้อ", 'x-circle');
+                return;
+            }
+
+            // Set final details to order complete modal view
+            const subtotal = cart.reduce((acc, curr) => acc + (curr.product.price * curr.quantity), 0);
+            let shippingFee = subtotal >= 1500 ? 0 : 50;
+            const grandTotal = Math.max((subtotal + shippingFee) - discountAmount, 0);
+
+            document.getElementById('order-recipient-display').innerText = chkName;
+            document.getElementById('order-id-display').innerText = `NX-${Math.floor(100000000 + Math.random() * 900000000)}`;
+            document.getElementById('order-total-display').innerText = `฿${grandTotal.toLocaleString()}`;
+
+            // Reset values
+            cart = [];
+            activePromoCode = '';
+            discountAmount = 0;
+            updateCartUI();
+
+            // Display Success Popup Modal
+            document.getElementById('order-complete-modal').classList.remove('hidden');
+        }
+
+        function closeOrderCompleteModal() {
+            document.getElementById('order-complete-modal').classList.add('hidden');
+            navigateTo('home');
+        }
+
+        // Toggle Favorites State (Wishlist)
+        function toggleWishlist(productId, event) {
+            if(event) event.stopPropagation();
+            const index = wishlist.indexOf(productId);
+            const product = products.find(p => p.id === productId);
+
+            if(index > -1) {
+                wishlist.splice(index, 1);
+                showToast("นำออกจากรายการโปรด", `ลบ ${product.name} แล้ว`, 'heart-off');
+            } else {
+                wishlist.push(productId);
+                showToast("ถูกบันทึกเป็นรายการโปรด", `บันทึก ${product.name} ของที่เล็งไว้สำเร็จ`, 'heart');
+            }
+
+            updateWishlistUI();
+            
+            // Re-render based on active pages
+            if(activePage === 'home') {
+                renderBestSellers();
+            } else if (activePage === 'shop') {
+                filterProducts();
+            } else if (activePage === 'detail' && currentProduct) {
+                const icon = document.getElementById('detail-heart-icon');
+                if(wishlist.includes(currentProduct.id)) {
+                    icon.classList.add('fill-rose-500', 'text-rose-500');
+                } else {
+                    icon.classList.remove('fill-rose-500', 'text-rose-500');
+                }
+            }
+        }
+
+        // Detail Page Toggle Favorite
+        function toggleWishlistDetail(productId) {
+            toggleWishlist(productId, null);
+        }
+
+        // Sync Wishlist UI view state
+        function updateWishlistUI() {
+            // Badges
+            const badgeDesktop = document.getElementById('wishlist-badge-desktop');
+            const badgeMobile = document.getElementById('wishlist-badge-mobile');
+
+            if(wishlist.length > 0) {
+                badgeDesktop.classList.remove('hidden');
+                badgeDesktop.innerText = wishlist.length;
+                badgeMobile.classList.remove('hidden');
+                badgeMobile.innerText = wishlist.length;
+            } else {
+                badgeDesktop.classList.add('hidden');
+                badgeMobile.classList.add('hidden');
+            }
+
+            // Update Wishlist drawer content
+            const wishlistItems = document.getElementById('wishlist-drawer-items');
+            wishlistItems.innerHTML = '';
+
+            if (wishlist.length === 0) {
+                wishlistItems.innerHTML = `
+                    <div class="h-full flex flex-col justify-center items-center text-center py-12 text-slate-400">
+                        <i data-lucide="heart" class="w-16 h-16 text-slate-200 mb-4"></i>
+                        <p class="font-bold">ไม่มีรายการโปรดของคุณ</p>
+                        <p class="text-xs mt-1">ช้อปสนุกและกดหัวใจเพื่อเก็บบันทึกสินค้าที่คุณประทับใจไว้นะคะ</p>
+                    </div>
+                `;
+            } else {
+                wishlist.forEach(id => {
+                    const product = products.find(p => p.id === id);
+                    if(product) {
+                        wishlistItems.innerHTML += `
+                            <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 relative">
+                                <div class="w-20 h-20 bg-white rounded-xl overflow-hidden border shrink-0">
+                                    <img src="${product.mainImage}" class="w-full h-full object-cover">
+                                </div>
+                                <div class="flex-grow flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-bold text-xs sm:text-sm text-slate-900 line-clamp-1">${product.name}</h4>
+                                        <span class="font-extrabold text-sm text-indigo-600 block mt-1">฿${product.price.toLocaleString()}</span>
+                                    </div>
+                                    <button onclick="moveFromWishlistToCart(${product.id})" class="mt-2 text-xs bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-bold hover:bg-indigo-700 transition flex items-center justify-center gap-1 w-full sm:w-fit">
+                                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                        <span>ย้ายลงตะกร้า</span>
+                                    </button>
+                                </div>
+                                <button onclick="toggleWishlist(${product.id}, event)" class="absolute top-3 right-3 text-rose-500 hover:text-slate-400 transition">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        `;
+                    }
+                });
+            }
+            lucide.createIcons();
+        }
+
+        // Transfer product out of favorites into actual cart shopping list
+        function moveFromWishlistToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if(!product) return;
+
+            // Remove from wishlist
+            const wIdx = wishlist.indexOf(productId);
+            if(wIdx > -1) wishlist.splice(wIdx, 1);
+            updateWishlistUI();
+
+            // Add to Cart
+            const cartItem = {
+                product,
+                color: product.colors[0] || 'Default',
+                size: product.sizes[0] || 'Default',
+                quantity: 1
+            };
+            addToCartState(cartItem);
+            
+            // Close Wishlist Drawer
+            toggleWishlistDrawer();
+        }
+
+        // Custom Notification Engine
+        function showToast(title, message, iconName = 'check') {
+            const toast = document.getElementById('notification-toast');
+            const iconContainer = document.getElementById('toast-icon-container');
+            
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-message').innerText = message;
+
+            iconContainer.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5 text-white"></i>`;
+            lucide.createIcons();
+
+            // Slide Up & Display
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Hide timer 3.5s
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        // Auth Modal state control
+        function openAuthModal() {
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            closeAuthModal();
+            showToast("ยินดีต้อนรับกลับเข้าสู่ระบบ", "การเข้าสู่ระบบผู้ใช้งานทำรายการสำเร็จเสร็จสิ้น!", 'user');
+        }
+
+        // Size Guide Drawers
+        function openSizeGuideModal() {
+            document.getElementById('size-guide-modal').classList.remove('hidden');
+        }
+
+        function closeSizeGuideModal() {
+            document.getElementById('size-guide-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
